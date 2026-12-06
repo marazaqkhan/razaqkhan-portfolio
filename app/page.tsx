@@ -4,10 +4,12 @@ import { Amiri } from "next/font/google";
 import ThemeToggle from "@/app/ThemeToggle";
 import { HeroScene, SalaamSwarm } from "@/app/_home/Scenes";
 import CopyEmail from "@/app/_home/CopyEmail";
+import { work } from "@/lib/work";
+import { projects } from "@/lib/projects";
 
 const amiri = Amiri({ subsets: ["arabic"], weight: "400" });
 
-const EMAIL = "khan.razaqma@gmail.com";
+const EMAIL = "mohammadabdul.r@northeastern.edu";
 const RESUME = "/razaq-khan-resume.pdf";
 
 // Icons are drawn inline: GitHub and LinkedIn as filled marks, the rest as outlines.
@@ -22,36 +24,13 @@ const ICON = {
 const RESULTS = [
   { big: "8 h → 30 min", small: "Jetson firmware deployment, made push-button for assemblers · Clarapath" },
   { big: "4 h → 10 min", small: "Per-machine validation of a multi-motor subsystem, 30+ checkpoints · Clarapath" },
-  { big: "7 robots · 15 km/day", small: "Autonomous mowing fleet across a 2,500-acre solar farm · Directed Machines" },
+  { big: "7 robots · 15 km/day", small: "Autonomous mowing fleet across a 2,500 acre solar farm · Directed Machines" },
   { big: "Published · 1st prize", small: "“ROS Based Autonomous Mobile Manipulator Robot”, Springer Nature · Dr. Abdul Kalam Innovation Challenge" },
-];
-
-const LAYERS = [
-  { step: "01", layer: "Embedded", where: "Farm Sathi, India · 2022–23", title: "One cable for three farm tools", body: "A modular RS485 network joining the tiller, sprayer and plower modules of an agricultural robot, with firmware for their messages and production-ready electrical boxes.", number: "3 subsystems on one bus", broke: "[YOUR STORY]", visual: "[Wiring and bus topology diagram]" },
-  { step: "02", layer: "Navigation", where: "Farm Sathi · Introbotics", title: "From teleoperation to waypoints", body: "RTK-GPS waypoint navigation on u-blox with a Pixhawk / ArduPilot controller for a field robot, and an indoor logistics AMR mapped with gmapping and localized with AMCL.", number: "Centimetre-level RTK fixes", broke: "[YOUR STORY]", visual: "[The map the AMR built, as an RViz recording]" },
-  { step: "03", layer: "Perception", where: "Northeastern · 2025", title: "Seeing terrain for a quadruped", body: "A ROS2 / RealSense elevation-mapping pipeline benchmarked on a Jetson Nano against a laptop for frame rate, CPU and heat, plus a Gazebo quadruped with a custom URDF for foothold detection.", number: "Jetson Nano vs laptop, profiled", broke: "[YOUR STORY]", visual: "[Elevation map replay]" },
-  { step: "04", layer: "Manipulation", where: "Introbotics · published", title: "A 5-DOF arm that finds and picks", body: "Vision-guided pick and place: YOLO and OpenCV find the object, MoveIt plans the arm. The mobile manipulator work became a paper with Springer Nature and won first prize.", number: "Published · 1st prize", broke: "[YOUR STORY]", visual: "[Pick-and-place clip or MoveIt replay]" },
-  { step: "05", layer: "Tooling and safety", where: "Clarapath, New York · 2024", title: "Making production boring, on purpose", body: "A one-click Jetson flashing tool for assemblers, Voila GUIs that drive motors and read encoders through 30+ checks, and ROS fail-safe logic around PLC door sensors near blades and UV light.", number: "8 h → 30 min · 4 h → 10 min", broke: "[YOUR STORY]", visual: "[Screenshot of the validation GUI]" },
-  { step: "06", layer: "The field", where: "Directed Machines, Indiana · 2026", title: "Seven robots, one solar farm", body: "Waypoint plans that thread mowers between panel rows, tuned for post clearance and obstacle width, plus remote calibration fixes and hands-on drivetrain, mower and antenna repairs.", number: "15 km a day · 13 acres a week", broke: "[YOUR STORY]", visual: "[Phone video of the fleet, if allowed]" },
-];
-
-const ROUTE = [
-  { when: "2022", where: "Introbotics", what: "Indoor AMR, 5-DOF arm" },
-  { when: "2022 – 23", where: "Farm Sathi", what: "RTK-GPS field robot, RS485" },
-  { when: "2023 – 25", where: "Northeastern", what: "MS Robotics" },
-  { when: "2024", where: "Clarapath", what: "Tooling and safety" },
-  { when: "2026", where: "Directed Machines", what: "Field fleet, solar farm" },
-  { when: "Now", where: "Robotics Field Engineer", what: "Land care robots · perception and controls", now: true },
-];
-
-const NOTES = [
-  { date: "[DATE]", title: "[A day something broke, and what the robot saw]" },
-  { date: "[DATE]", title: "[A fix you were proud of]" },
-  { date: "[DATE]", title: "[Something you learned in the field]" },
 ];
 
 const eyebrow = "font-mono text-[13px] tracking-[0.08em] uppercase text-(--h-accent)";
 const wrap = "max-w-[1200px] mx-auto px-4 sm:px-6";
+const chip = "text-xs px-2 py-0.5 rounded-md border border-(--h-line2) text-(--h-muted)";
 
 export default function HomePage() {
   return (
@@ -61,7 +40,7 @@ export default function HomePage() {
           لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ
         </p>
         <p className="m-0 text-sm italic text-(--h-muted)">
-          &ldquo;The strong is the one who controls himself when angry.&rdquo; — Prophet Muhammad ﷺ
+          &ldquo;The strong is the one who controls himself when angry.&rdquo; · Prophet Muhammad ﷺ
         </p>
       </div>
 
@@ -71,9 +50,8 @@ export default function HomePage() {
           Razaq Khan
         </a>
         <div className="flex flex-wrap items-center gap-3.5 sm:gap-[22px] text-[15px]">
-          <a href="#stack" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Work</a>
-          <a href="#route" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Route</a>
-          <a href="#notes" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Notes</a>
+          <a href="#work" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Work</a>
+          <a href="#projects" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Projects</a>
           <a href={RESUME} target="_blank" rel="noopener noreferrer" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Resume</a>
           <ThemeToggle />
         </div>
@@ -90,12 +68,12 @@ export default function HomePage() {
           </div>
 
           <div className="min-w-0 px-0.5">
-            <p className={`${eyebrow} mb-3`}>Robotics engineer · MS Robotics, Northeastern</p>
+            <p className={`${eyebrow} mb-3`}>Robotics Engineer · MS Robotics, Northeastern</p>
             <h1 className="m-0 text-[34px] sm:text-[44px] lg:text-[46px] leading-[1.05] tracking-[-0.03em] font-semibold">
               I take robots from the circuit board to the field.
             </h1>
             <p className="mt-4 mb-0 max-w-[600px] text-base sm:text-lg leading-relaxed text-(--h-muted)">
-              Embedded networks, SLAM and navigation, perception, manipulation, the tools that make production fast, and a fleet of seven robots mowing a 2,500-acre solar farm. I like the whole stack, and I like it most when it works outside.
+              Right now I deploy autonomous inventory robots into retail stores at Simbe Robotics. Before that I ran a fleet of seven mowing robots on a 2,500 acre solar farm, built production tools at Clarapath, and started out on the electronics of farm robots. I like the whole stack, and I like it most when it works outside the lab.
             </p>
             {/* One row of actions: email and resume as pills, GitHub and LinkedIn as round icon buttons. */}
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -138,68 +116,68 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="stack" aria-labelledby="stack-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
-        <p className={`${eyebrow} mb-2`}>The work, layer by layer</p>
-        <h2 id="stack-h" className="mt-0 mb-7 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">From the circuit board to the field</h2>
-        <div className="flex flex-col gap-4">
-          {LAYERS.map((l) => (
-            <article key={l.step} className="flex flex-wrap gap-5 bg-(--h-card) border border-(--h-line) rounded-[14px] p-4 sm:p-[22px]">
-              <div className="grow basis-[300px] min-w-0 aspect-video rounded-[10px] border-[1.5px] border-dashed border-(--h-line2) flex items-center justify-center text-center p-4 font-mono text-[13px] text-(--h-muted)">
-                {l.visual}
+      <section id="work" aria-labelledby="work-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
+        <p className={`${eyebrow} mb-2`}>Work</p>
+        <h2 id="work-h" className="mt-0 mb-7 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">From the circuit board to the field</h2>
+        <ol className="list-none m-0 p-0 flex flex-col gap-4">
+          {work.map((job) => (
+            <li key={job.company} className={`bg-(--h-card) border border-(--h-line) rounded-[14px] p-4 sm:p-[22px] ${job.current ? "border-l-[3px] border-l-(--h-accent)" : ""}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="m-0 text-[20px] sm:text-[22px] tracking-[-0.01em] font-semibold">{job.title}</h3>
+                <span className="font-mono text-[13px] text-(--h-muted)">{job.when}</span>
               </div>
-              <div className="grow-[999] basis-[420px] min-w-0 flex flex-col gap-2.5">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <span className="font-mono text-xs tracking-[0.06em] uppercase text-(--h-accent)">{l.step} · {l.layer}</span>
-                  <span className="text-[13px] text-(--h-muted)">{l.where}</span>
-                </div>
-                <h3 className="m-0 text-[22px] tracking-[-0.01em] font-semibold">{l.title}</h3>
-                <p className="m-0 text-base leading-relaxed text-(--h-muted)">{l.body}</p>
-                <div className="flex flex-wrap gap-x-5 gap-y-2 mt-1 text-sm">
-                  <span className="font-semibold">{l.number}</span>
-                  <span className="text-(--h-muted)">What broke: {l.broke}</span>
-                </div>
+              <p className="mt-1 mb-0 text-[15px] font-medium text-(--h-accent)">
+                {job.company} <span className="text-(--h-muted) font-normal">· {job.place}</span>
+              </p>
+              <p className="mt-3 mb-0 text-base leading-relaxed text-(--h-ink)">{job.summary}</p>
+              <ul className="mt-3 mb-0 pl-5 flex flex-col gap-2 text-[15px] leading-relaxed text-(--h-muted) list-disc marker:text-(--h-line2)">
+                {job.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {job.tags.map((t) => (
+                  <span key={t} className={chip}>{t}</span>
+                ))}
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="route" aria-labelledby="route-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
-        <p className={`${eyebrow} mb-2`}>Route so far</p>
-        <h2 id="route-h" className="mt-0 mb-7 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">Waypoints</h2>
-        <ol className="list-none m-0 p-0 flex flex-wrap gap-x-3 gap-y-4">
-          {ROUTE.map((s) => (
-            <li key={s.when} className={`grow basis-[150px] min-w-0 border-t-[3px] pt-3 ${s.now ? "border-(--h-accent)" : "border-(--h-line2)"}`}>
-              <p className="m-0 font-mono text-xs text-(--h-muted)">{s.when}</p>
-              <p className="mt-1.5 mb-0.5 text-base font-semibold">{s.where}</p>
-              <p className="m-0 text-sm leading-normal text-(--h-muted)">{s.what}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section id="notes" aria-labelledby="notes-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
-        <div className="flex flex-wrap gap-8">
-          <div className="grow-[999] basis-[560px] min-w-0">
-            <p className={`${eyebrow} mb-2`}>Field notes</p>
-            <h2 id="notes-h" className="mt-0 mb-5 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">What the robot saw today</h2>
-            <div className="flex flex-col border-t border-(--h-line)">
-              {NOTES.map((n, i) => (
-                <a key={i} href="#notes" className="flex flex-wrap gap-x-5 gap-y-1 py-4 border-b border-(--h-line) no-underline text-(--h-ink)">
-                  <span className="basis-[120px] shrink-0 font-mono text-[13px] text-(--h-muted)">{n.date}</span>
-                  <span className="grow-[999] basis-[240px] text-base">{n.title}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="grow basis-[280px] min-w-0">
-            <p className={`${eyebrow} mb-2`}>Education</p>
+      <section id="projects" aria-labelledby="projects-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
+        <p className={`${eyebrow} mb-2`}>Projects</p>
+        <h2 id="projects-h" className="mt-0 mb-7 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">Research and coursework</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {projects.map((p) => (
+            <Link key={p.slug} href={`/projects/${p.slug}`} className="group flex flex-col no-underline text-(--h-ink) bg-(--h-card) border border-(--h-line) rounded-[14px] p-4 sm:p-[22px] transition-colors hover:border-(--h-ink)">
+              <span className="font-mono text-xs text-(--h-muted)">{p.when}</span>
+              <h3 className="mt-1.5 mb-0 text-[20px] tracking-[-0.01em] font-semibold">{p.title}</h3>
+              <p className="mt-2 mb-0 text-[15px] leading-relaxed text-(--h-muted)">{p.oneLine}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {p.tags.slice(0, 5).map((t) => (
+                  <span key={t} className={chip}>{t}</span>
+                ))}
+              </div>
+              <span className="mt-auto pt-4 text-sm font-medium text-(--h-accent)">
+                Read more <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
+        <p className={`${eyebrow} mb-2`}>Education</p>
+        <h2 id="education-h" className="sr-only">Education</h2>
+        <div className="flex flex-wrap gap-x-12 gap-y-4">
+          <div>
             <p className="m-0 text-base font-semibold">MS Robotics, Northeastern University</p>
-            <p className="mt-0.5 mb-3.5 text-sm text-(--h-muted)">Boston · 2023 – 2025</p>
+            <p className="mt-0.5 mb-0 text-sm text-(--h-muted)">Boston · 2023 to 2025</p>
+          </div>
+          <div>
             <p className="m-0 text-base font-semibold">BE Electronics and Communication, Osmania University</p>
-            <p className="mt-0.5 mb-3.5 text-sm text-(--h-muted)">Hyderabad · 2018 – 2022</p>
-            <p className={`${eyebrow} mt-[18px] mb-2`}>Off the clock</p>
-            <p className="m-0 text-[15px] leading-relaxed text-(--h-muted)">Usually on a trail. [YOUR FAVOURITE HIKE OR TRAIL STATS]</p>
+            <p className="mt-0.5 mb-0 text-sm text-(--h-muted)">Hyderabad · 2018 to 2022</p>
           </div>
         </div>
       </section>

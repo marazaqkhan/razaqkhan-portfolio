@@ -15,8 +15,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Razaq Khan",
-  description: "Robotics Field Engineer at Directed Machines. Robotics, computer vision, and the messy gap between simulation and the field.",
+  title: "Razaq Khan · Robotics Engineer",
+  description:
+    "Robotics engineer with an MS from Northeastern. Robot deployment, navigation and field robotics, and the tools that get robots working outside the lab.",
+  metadataBase: new URL("https://www.razaqkhan.com"),
+  openGraph: {
+    title: "Razaq Khan · Robotics Engineer",
+    description: "Robot deployment, navigation and field robotics, and the tools that get robots working outside the lab.",
+    url: "https://www.razaqkhan.com",
+    siteName: "Razaq Khan",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

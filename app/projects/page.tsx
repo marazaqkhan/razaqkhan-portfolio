@@ -1,82 +1,60 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/app/ThemeToggle";
 import { projects } from "@/lib/projects";
 
-
-const STATUS_LABEL: Record<string, string> = {
-  live: "Live",
-  "in-progress": "In progress",
-  planned: "Planned",
+export const metadata: Metadata = {
+  title: "Projects · Razaq Khan",
+  description: "Research and coursework projects by Razaq Khan, robotics engineer.",
 };
 
-const STATUS_STYLE: Record<string, string> = {
-  live: "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
-  "in-progress": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
-  planned: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400",
-};
+const wrap = "max-w-[1000px] mx-auto px-4 sm:px-6";
+const chip = "text-xs px-2 py-0.5 rounded-md border border-(--h-line2) text-(--h-muted)";
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Top nav */}
-      <nav className="max-w-5xl mx-auto px-6 md:px-12 py-6 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-sm text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
-          ← Razaq Khan
+    <main className="home min-h-screen font-sans">
+      <nav aria-label="Main" className={`${wrap} py-5 flex items-center justify-between gap-3`}>
+        <Link href="/" className="text-[15px] no-underline text-(--h-muted) hover:text-(--h-ink)">
+          <span aria-hidden="true">←</span> Razaq Khan
         </Link>
-        
-        <div className="flex items-center gap-5">
-          <a href="/razaq-khan-resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+        <div className="flex items-center gap-5 text-[15px]">
+          <a href="/razaq-khan-resume.pdf" target="_blank" rel="noopener noreferrer" className="no-underline text-(--h-muted) hover:text-(--h-ink)">
             Resume
           </a>
           <ThemeToggle />
         </div>
       </nav>
 
-      <section className="max-w-5xl mx-auto px-6 md:px-12 pt-12 pb-24">
-        <header className="mb-12">
-          <p className="text-xs uppercase tracking-[0.25em] text-teal-600 dark:text-teal-400 mb-3 font-medium">
-            Selected work
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Projects
-          </h1>
-          <p className="mt-4 max-w-2xl text-base md:text-lg text-slate-600 dark:text-slate-400">
-            A working list of what I&apos;ve built and what I&apos;m building. Each project is documented as I have time.
-          </p>
-        </header>
+      <section className={`${wrap} pt-6 pb-20`}>
+        <p className="font-mono text-[13px] tracking-[0.08em] uppercase text-(--h-accent) mb-2">Projects</p>
+        <h1 className="mt-0 mb-3 text-[34px] sm:text-[44px] leading-[1.05] tracking-[-0.03em] font-semibold">Research and coursework</h1>
+        <p className="mt-0 mb-8 max-w-[640px] text-base sm:text-lg leading-relaxed text-(--h-muted)">
+          Work outside of my jobs: research at Northeastern and course projects. My jobs are on the{" "}
+          <Link href="/#work" className="text-(--h-ink)">home page</Link>.
+        </p>
 
-        <div className="space-y-4">
-          {projects.map((project) => (
+        <div className="flex flex-col gap-4">
+          {projects.map((p) => (
             <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="group block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 hover:border-teal-500 dark:hover:border-teal-400 transition-colors">
-              <div className="flex items-start justify-between gap-4 mb-2">
-                <h2 className="text-lg md:text-xl font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                  {project.title}
-                </h2>
-                <span
-                  className={`text-xs px-2 py-0.5 rounded font-medium whitespace-nowrap ${STATUS_STYLE[project.status]}`}>
-                  {STATUS_LABEL[project.status]}
-                </span>
+              key={p.slug}
+              href={`/projects/${p.slug}`}
+              className="group block no-underline text-(--h-ink) bg-(--h-card) border border-(--h-line) rounded-[14px] p-4 sm:p-[22px] transition-colors hover:border-(--h-ink)"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="m-0 text-[20px] sm:text-[22px] tracking-[-0.01em] font-semibold">{p.title}</h2>
+                <span className="font-mono text-[13px] text-(--h-muted)">{p.when}</span>
               </div>
-              <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 mb-3 leading-relaxed">
-                {project.oneLine}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                    {tag}
-                  </span>
+              <p className="mt-1 mb-0 text-sm text-(--h-muted)">{p.where}</p>
+              <p className="mt-3 mb-0 text-base leading-relaxed text-(--h-muted)">{p.oneLine}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {p.tags.map((t) => (
+                  <span key={t} className={chip}>{t}</span>
                 ))}
               </div>
+              <span className="mt-4 inline-block text-sm font-medium text-(--h-accent)">
+                Read more <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
             </Link>
           ))}
         </div>
