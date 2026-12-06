@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Follow the site's own theme (the .dark class set by layout.tsx and ThemeToggle), not only the
+   device setting, so a light page never sits on a black background. color-scheme makes the
+   scrollbar and form controls match. */
+:root {
+  color-scheme: light;
+}
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Home page palette: a neutral warm white with faint topographic contour lines over the whole
+   page (public/topo.svg, made by scripts/make-topo.mjs). The tile is used as a mask, so the
+   lines take their colour from --h-topo and follow the theme. */
+.home {
+  --h-bg: #f7f6f3;
+  --h-ink: #1c1d1a;
+  --h-muted: #5c5b55;
+  --h-line: #e4e2dd;
+  --h-line2: #cdcac3;
+  --h-card: #fcfbf9;
+  --h-band: #efeeea;
+  --h-topo: rgba(48, 42, 34, 0.11);
+  --h-accent: #0f6e56;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--h-bg);
+  color: var(--h-ink);
+}
+.dark .home {
+  --h-bg: #141414;
+  --h-ink: #eeece6;
+  --h-muted: #a9a79f;
+  --h-line: #2d2d2d;
+  --h-line2: #474747;
+  --h-card: #1b1b1b;
+  --h-band: #191919;
+  --h-topo: rgba(255, 255, 255, 0.075);
+  --h-accent: #5dcaa5;
+}
+.home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--h-topo);
+  -webkit-mask-image: url("/topo.svg");
+  mask-image: url("/topo.svg");
+  -webkit-mask-size: 1024px 1024px;
+  mask-size: 1024px 1024px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+/* On the home page, the area behind it (seen when the page bounces past its ends) is the same colour. */
+body:has(main.home) {
+  background: #f7f6f3;
+}
+.dark body:has(main.home) {
+  background: #141414;
+}
+
+/* The theme icon turning in when it changes (ThemeToggle). */
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The app switcher's menu opening (AppSwitcher). */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
