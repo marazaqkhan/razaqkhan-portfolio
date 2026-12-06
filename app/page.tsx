@@ -5,6 +5,7 @@ import ThemeToggle from "@/app/ThemeToggle";
 import { HeroScene, SalaamSwarm } from "@/app/_home/Scenes";
 import CopyEmail from "@/app/_home/CopyEmail";
 import { work } from "@/lib/work";
+import WorkRoute, { type RouteStop } from "@/app/_home/WorkRoute";
 import { projects } from "@/lib/projects";
 
 const amiri = Amiri({ subsets: ["arabic"], weight: "400" });
@@ -29,13 +30,13 @@ const RESULTS = [
 ];
 
 // The route so far, oldest first. Each stop jumps to its card below.
-const ROUTE = [
-  { when: "2022", where: "Introbotics", what: "Indoor AMR, 5-DOF arm", href: "#work-introbotics" },
-  { when: "2022 to 23", where: "Farm Sathi", what: "RTK-GPS field robot, RS485", href: "#work-farm-sathi" },
-  { when: "2023 to 25", where: "Northeastern", what: "MS Robotics", href: "#education" },
-  { when: "2024", where: "Clarapath", what: "Production tooling and safety", href: "#work-clarapath" },
-  { when: "2026", where: "Directed Machines", what: "Mowing fleet, solar farm", href: "#work-directed-machines" },
-  { when: "Now", where: "Simbe Robotics", what: "Retail robot deployment", href: "#work-simbe", now: true },
+const ROUTE: RouteStop[] = [
+  { when: "2022", where: "Introbotics", what: "Indoor AMR, 5-DOF arm", target: "work-introbotics" },
+  { when: "2022 to 23", where: "Farm Sathi", what: "RTK-GPS field robot, RS485", target: "work-farm-sathi" },
+  { when: "2023 to 25", where: "Northeastern", what: "MS Robotics", target: "education" },
+  { when: "2024", where: "Clarapath", what: "Production tooling and safety", target: "work-clarapath" },
+  { when: "2026", where: "Directed Machines", what: "Mowing fleet, solar farm", target: "work-directed-machines" },
+  { when: "Now", where: "Simbe Robotics", what: "Retail robot deployment", target: "work-simbe", now: true },
 ];
 
 const eyebrow = "font-mono text-[13px] tracking-[0.08em] uppercase text-(--h-accent)";
@@ -126,49 +127,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="route-h" className={`${wrap} pt-10 pb-2`}>
-        <p id="route-h" className={`${eyebrow} mb-4`}>Route so far</p>
-        <ol className="list-none m-0 p-0 flex flex-wrap gap-x-3 gap-y-4">
-          {ROUTE.map((s) => (
-            <li key={s.where} className="grow basis-[150px] min-w-0">
-              <a href={s.href} className={`group block no-underline border-t-[3px] pt-3 transition-colors ${s.now ? "border-(--h-accent)" : "border-(--h-line2) hover:border-(--h-ink)"}`}>
-                <span className="block font-mono text-xs text-(--h-muted)">{s.when}</span>
-                <span className="mt-1.5 mb-0.5 block text-base font-semibold text-(--h-ink) group-hover:underline underline-offset-4">{s.where}</span>
-                <span className="block text-sm leading-normal text-(--h-muted)">{s.what}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="work" aria-labelledby="work-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
-        <p className={`${eyebrow} mb-2`}>Work</p>
-        <h2 id="work-h" className="mt-0 mb-7 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">From the circuit board to the field</h2>
-        <ol className="list-none m-0 p-0 flex flex-col gap-4">
-          {work.map((job) => (
-            <li key={job.id} id={`work-${job.id}`} className={`scroll-mt-6 bg-(--h-card) border border-(--h-line) rounded-[14px] p-4 sm:p-[22px] transition-shadow target:ring-2 target:ring-(--h-accent) ${job.current ? "border-l-[3px] border-l-(--h-accent)" : ""}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="m-0 text-[20px] sm:text-[22px] tracking-[-0.01em] font-semibold">{job.title}</h3>
-                <span className="font-mono text-[13px] text-(--h-muted)">{job.when}</span>
-              </div>
-              <p className="mt-1 mb-0 text-[15px] font-medium text-(--h-accent)">
-                {job.company} <span className="text-(--h-muted) font-normal">· {job.place}</span>
-              </p>
-              <p className="mt-3 mb-0 text-base leading-relaxed text-(--h-ink)">{job.summary}</p>
-              <ul className="mt-3 mb-0 pl-5 flex flex-col gap-2 text-[15px] leading-relaxed text-(--h-muted) list-disc marker:text-(--h-line2)">
-                {job.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {job.tags.map((t) => (
-                  <span key={t} className={chip}>{t}</span>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <WorkRoute route={ROUTE} jobs={work} />
 
       <section id="projects" aria-labelledby="projects-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
         <p className={`${eyebrow} mb-2`}>Projects</p>
@@ -192,7 +151,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="education" aria-labelledby="education-h" className={`${wrap} scroll-mt-6 pt-[52px] sm:pt-[72px] pb-2`}>
+      <section aria-labelledby="education-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
+        <div id="education" className="-m-4 p-4">
         <p className={`${eyebrow} mb-2`}>Education</p>
         <h2 id="education-h" className="sr-only">Education</h2>
         <div className="flex flex-wrap gap-x-12 gap-y-4">
@@ -204,6 +164,7 @@ export default function HomePage() {
             <p className="m-0 text-base font-semibold">BE Electronics and Communication, Osmania University</p>
             <p className="mt-0.5 mb-0 text-sm text-(--h-muted)">Hyderabad · 2018 to 2022</p>
           </div>
+        </div>
         </div>
       </section>
 

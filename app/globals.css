@@ -114,3 +114,94 @@ body:has(main.home) {
     scroll-behavior: smooth;
   }
 }
+
+/* Job cards (app/_home/WorkRoute.tsx): a faded peek of the points, opening to full height. */
+.job {
+  transition: box-shadow 0.6s ease;
+}
+.job[data-flash="true"] {
+  box-shadow: 0 0 0 2px var(--h-accent);
+  transition: box-shadow 0.2s ease;
+}
+.job-more {
+  position: relative;
+  max-height: 4.6rem;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.job-more::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3rem;
+  background: linear-gradient(to bottom, transparent, var(--h-card));
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.job-chevron {
+  transition: transform 0.25s ease;
+}
+.job-toggle-less {
+  display: none;
+}
+.job[data-open="true"] .job-more,
+.job:has(:focus-visible) .job-more {
+  max-height: var(--full, 60rem);
+}
+.job[data-open="true"] .job-more::after,
+.job:has(:focus-visible) .job-more::after {
+  opacity: 0;
+}
+.job[data-open="true"] .job-toggle-more {
+  display: none;
+}
+.job[data-open="true"] .job-toggle-less {
+  display: inline;
+}
+.job[data-open="true"] .job-chevron {
+  transform: rotate(180deg);
+}
+.job[data-instant="true"] .job-more,
+.job[data-instant="true"] .job-more::after,
+.route-instant .job-more,
+.route-instant .job-more::after {
+  transition: none;
+}
+
+/* With a mouse, hovering opens a card and the button is only there for keyboard users. */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.route-jumping) .job:hover .job-more {
+    max-height: var(--full, 60rem);
+  }
+  html:not(.route-jumping) .job:hover .job-more::after {
+    opacity: 0;
+  }
+  .job-toggle:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The Northeastern stop flashes the Education block once. */
+#education {
+  border-radius: 14px;
+  transition: box-shadow 0.6s ease;
+}
+#education.route-flash {
+  box-shadow: 0 0 0 2px var(--h-accent);
+  transition: box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job,
+  .job-more,
+  .job-more::after,
+  .job-chevron,
+  #education {
+    transition: none !important;
+  }
+}
