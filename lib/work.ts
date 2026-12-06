@@ -1,6 +1,7 @@
 // Jobs and internships, newest first. Titles and dates match the resume.
 
 export type Job = {
+  id: string; // anchor on the home page: #work-<id>
   title: string;
   company: string;
   place: string;
@@ -13,6 +14,7 @@ export type Job = {
 
 export const work: Job[] = [
   {
+    id: "simbe",
     title: "Robotics Deployment and Support Engineer",
     company: "Simbe Robotics",
     place: "Remote",
@@ -29,6 +31,7 @@ export const work: Job[] = [
     tags: ["SLAM mapping", "Waypoint editing", "Fleet operations", "Jira", "Python"],
   },
   {
+    id: "directed-machines",
     title: "Robotics Field Engineer",
     company: "Directed Machines",
     place: "Reynolds, IN",
@@ -43,6 +46,7 @@ export const work: Job[] = [
     tags: ["AMR navigation", "Field robotics", "Remote diagnostics", "GitHub"],
   },
   {
+    id: "clarapath",
     title: "Robotics Engineer Co-op",
     company: "Clarapath",
     place: "Hawthorne, NY",
@@ -57,6 +61,7 @@ export const work: Job[] = [
     tags: ["Python", "Jetson", "Voila", "SQL", "C++", "ROS", "PLC"],
   },
   {
+    id: "farm-sathi",
     title: "Robotics Engineer",
     company: "Dhi Sathi Robotics (Farm Sathi)",
     place: "India",
@@ -71,6 +76,7 @@ export const work: Job[] = [
     tags: ["ROS", "RTK-GPS", "Pixhawk", "ArduPilot", "RS485", "Embedded C"],
   },
   {
+    id: "introbotics",
     title: "Robotics Intern",
     company: "Introbotics Systems",
     place: "India",

@@ -107,3 +107,10 @@ body:has(main.home) {
     transform: none;
   }
 }
+
+/* Timeline links glide to their card, unless the visitor prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
