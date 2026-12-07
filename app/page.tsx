@@ -1,12 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Amiri } from "next/font/google";
 import ThemeToggle from "@/app/ThemeToggle";
 import { HeroScene, SalaamSwarm } from "@/app/_home/Scenes";
 import CopyEmail from "@/app/_home/CopyEmail";
 import { work } from "@/lib/work";
 import WorkRoute, { type RouteStop } from "@/app/_home/WorkRoute";
-import { projects } from "@/lib/projects";
 
 const amiri = Amiri({ subsets: ["arabic"], weight: "400" });
 
@@ -41,7 +39,6 @@ const ROUTE: RouteStop[] = [
 
 const eyebrow = "font-mono text-[13px] tracking-[0.08em] uppercase text-(--h-accent)";
 const wrap = "max-w-[1200px] mx-auto px-4 sm:px-6";
-const chip = "text-xs px-2 py-0.5 rounded-md border border-(--h-line2) text-(--h-muted)";
 
 export default function HomePage() {
   return (
@@ -62,7 +59,6 @@ export default function HomePage() {
         </a>
         <div className="flex flex-wrap items-center gap-3.5 sm:gap-[22px] text-[15px]">
           <a href="#work" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Work</a>
-          <a href="#projects" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Projects</a>
           <a href={RESUME} target="_blank" rel="noopener noreferrer" className="no-underline text-(--h-muted) hover:text-(--h-ink)">Resume</a>
           <ThemeToggle />
         </div>
@@ -103,13 +99,9 @@ export default function HomePage() {
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...ICON.linkedin} />
               </a>
             </div>
-            {/* Under it, quietly: the address to copy, and the way to all projects. */}
+            {/* Under it, quietly: the address to copy. */}
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-(--h-muted)">
               <CopyEmail email={EMAIL} />
-              <Link href="/projects" className="group inline-flex items-center gap-1.5 no-underline text-(--h-muted) hover:text-(--h-ink)">
-                All projects
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
             </div>
           </div>
         </div>
@@ -128,28 +120,6 @@ export default function HomePage() {
       </section>
 
       <WorkRoute route={ROUTE} jobs={work} />
-
-      <section id="projects" aria-labelledby="projects-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
-        <p className={`${eyebrow} mb-2`}>Projects</p>
-        <h2 id="projects-h" className="mt-0 mb-7 text-[28px] sm:text-4xl tracking-[-0.02em] font-semibold">Research and coursework</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {projects.map((p) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className="group flex flex-col no-underline text-(--h-ink) bg-(--h-card) border border-(--h-line) rounded-[14px] p-4 sm:p-[22px] transition-colors hover:border-(--h-ink)">
-              <span className="font-mono text-xs text-(--h-muted)">{p.when}</span>
-              <h3 className="mt-1.5 mb-0 text-[20px] tracking-[-0.01em] font-semibold">{p.title}</h3>
-              <p className="mt-2 mb-0 text-[15px] leading-relaxed text-(--h-muted)">{p.oneLine}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {p.tags.slice(0, 5).map((t) => (
-                  <span key={t} className={chip}>{t}</span>
-                ))}
-              </div>
-              <span className="mt-auto pt-4 text-sm font-medium text-(--h-accent)">
-                Read more <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <section aria-labelledby="education-h" className={`${wrap} pt-[52px] sm:pt-[72px] pb-2`}>
         <div id="education" className="-m-4 p-4">
@@ -177,12 +147,8 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-5 text-[15px]">
             <a href="https://github.com/marazaqkhan" target="_blank" rel="noopener noreferrer" className="text-(--h-muted) hover:text-(--h-ink)">GitHub</a>
             <a href="https://www.linkedin.com/in/razaqkhanma" target="_blank" rel="noopener noreferrer" className="text-(--h-muted) hover:text-(--h-ink)">LinkedIn</a>
-            <Link href="/projects" className="text-(--h-muted) hover:text-(--h-ink)">All projects</Link>
           </div>
         </div>
-        <p className="mt-7 mx-0.5 mb-0 font-mono text-xs leading-relaxed text-(--h-muted)">
-          I reply to every email. Especially about field robots, navigation and getting hardware out of the lab.
-        </p>
       </footer>
     </main>
   );
